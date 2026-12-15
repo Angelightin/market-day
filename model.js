@@ -7,7 +7,7 @@ export const products = [
 ];
 export const levels = [
   { name: 'Ларёк', next: 'Магазин', days: 3, sales: 4500, fee: 1800, benefit: 'Больше покупателей и автозаказ по всем товарам.' },
-  { name: 'Магазин', next: 'Торговая сеть', days: 7, sales: 15000, fee: 6500, benefit: 'Вторая точка с собственной кассой, складом и правилами.' },
+  { name: 'Магазин', next: 'Торговая сеть', days: 7, sales: 15000, fee: 6500, openingCash: 2800, benefit: 'Вторая точка с собственной кассой, складом и правилами.' },
   { name: 'Торговая сеть' },
 ];
 const catalog = Object.fromEntries(products.map(p => [p.id, p]));
@@ -96,7 +96,8 @@ export function totals(entries) {
 export function readiness(game) {
   const level = levels[game.level];
   const revenue = totals(game.ledger).revenue;
-  return { level, revenue, ready: Boolean(level.next && game.day - 1 >= level.days && revenue >= level.sales && game.stores[0].cash >= level.fee + (game.level === 1 ? 2500 : 0)) };
+  const requiredCash = (level.fee ?? 0) + (level.openingCash ?? 0);
+  return { level, revenue, requiredCash, ready: Boolean(level.next && game.day - 1 >= level.days && revenue >= level.sales && game.stores[0].cash >= requiredCash) };
 }
 export function expand(game) {
   const { level, ready } = readiness(game);
@@ -105,7 +106,7 @@ export function expand(game) {
   post(game, first, 'expansion', -level.fee);
   game.level++;
   if (game.level === 2) {
-    const openingCash = 2500;
+    const openingCash = level.openingCash;
     // The branch setup fee pays for the premises. Opening cash is a separate internal transfer.
     post(game, first, 'transfer', -openingCash);
     openStore(game, 'На вокзале', openingCash, 'transfer');

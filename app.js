@@ -77,12 +77,12 @@ function overview() {
   const current = shop();
   const summary = totals(game.ledger.filter(row => row.shop === current.id));
   const stockCount = Object.values(current.stock).reduce((a, b) => a + b, 0);
-  const { level, revenue, ready } = readiness(game);
+  const { level, revenue, requiredCash, ready } = readiness(game);
   const next = level.next ? '<h2>' + level.next + '</h2><p>' + level.benefit + '</p>'
     + progress('Дни работы', game.day - 1, level.days)
     + progress('Выручка сети', revenue, level.sales, rub)
-    + progress('Касса первой точки', game.stores[0].cash, level.fee + (game.level === 1 ? 2500 : 0), rub)
-    + '<button data-action="expand"' + (ready ? '' : ' disabled') + '>Открыть · ' + rub(level.fee + (game.level === 1 ? 2500 : 0)) + '</button>'
+    + progress('Касса первой точки', game.stores[0].cash, requiredCash, rub)
+    + '<button data-action="expand"' + (ready ? '' : ' disabled') + '>Открыть · ' + rub(requiredCash) + '</button>'
     : '<h2>Сеть открыта</h2><p>Две точки работают каждый день. Переключайте их сверху, чтобы управлять кассой, товарами и правилами.</p>';
   const last = game.lastDay;
   $('#view').innerHTML = '<div class="metrics">' +
