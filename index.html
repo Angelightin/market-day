@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c2b">
+  <title>Лавка у сквера</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="frame bar">
+    <a class="brand" href="#overview"><span aria-hidden="true">▦</span> Лавка у сквера</a>
+    <div class="top-end"><span id="save">Локальная игра</span><strong id="day"></strong></div>
+  </div></header>
+  <main class="frame">
+    <div class="heading"><div><p class="eyebrow">СИМУЛЯТОР МАГАЗИНА</p><h1>Торговый день</h1></div>
+    <label class="shop">Торговая точка <select id="shop"></select></label></div>
+    <nav id="nav" aria-label="Разделы игры">
+      <a href="#overview">Обзор</a><a href="#stock">Товары</a><a href="#ledger">Журнал</a><a href="#rules">Автоматизация</a>
+    </nav>
+    <p id="notice" role="status" hidden></p>
+    <div id="view"></div>
+  </main>
+  <dialog id="dialog"><form id="action-form"><h2 id="action-title"></h2>
+    <label id="sku-label">Товар<select name="sku"></select></label>
+    <label><span id="qty-label">Количество</span><input name="quantity" type="number" step="1" min="1" max="99999" required value="1"></label>
+    <p id="estimate" class="muted"></p><p id="error" role="alert"></p>
+    <div class="actions"><button type="button" class="secondary" id="cancel">Отмена</button><button type="submit">Подтвердить</button></div>
+  </form></dialog>
+</body></html>
